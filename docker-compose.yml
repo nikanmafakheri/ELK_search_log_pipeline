@@ -79,7 +79,8 @@ services:
       - xpack.monitoring.enabled=false
     volumes:
       - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
-      - ./data:/usr/share/logstash/data:ro
+      - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - ./data:/usr/share/logstash/ingest_data:ro
     depends_on:
       - es01
     networks:
